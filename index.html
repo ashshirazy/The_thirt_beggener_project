@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ASAF | Modern Education Platform</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: #FEFBF6;
+      color: #1E2A3E;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: #2D6A4F;
+      color: white;
+      font-weight: 700;
+      padding: 14px 32px;
+      border-radius: 60px;
+      text-decoration: none;
+      transition: all 0.25s ease;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background: #1B4D3E;
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      display: inline-block;
+      background: transparent;
+      border: 2px solid #2D6A4F;
+      color: #2D6A4F;
+      font-weight: 600;
+      padding: 12px 28px;
+      border-radius: 60px;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .btn-outline:hover {
+      background: #2D6A4F;
+      color: white;
+    }
+
+    .btn-small {
+      padding: 8px 24px;
+      font-size: 0.9rem;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px 0;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #2D6A4F;
+    }
+
+    .logo i {
+      margin-right: 8px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #334155;
+      font-weight: 600;
+      transition: color 0.2s;
+      position: relative;
+      padding-bottom: 8px;
+    }
+
+    .nav-links a:hover {
+      color: #2D6A4F;
+    }
+
+    .nav-links a.active {
+      color: #2D6A4F;
+      font-weight: 700;
+    }
+
+    .nav-links a.active::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: #2D6A4F;
+      border-radius: 3px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+      padding: 50px 0 70px;
+    }
+
+    .hero h1 {
+      font-size: 3.4rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 20px;
+      color: #0F2B24;
+    }
+
+    .hero h1 span {
+      color: #2D6A4F;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      color: #475569;
+      margin-bottom: 32px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .hero-image {
+      background: #E9F5EF;
+      border-radius: 48px;
+      height: 340px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 5rem;
+      color: #2D6A4F;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin-bottom: 48px;
+      color: #1E2A3E;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 32px;
+      margin: 60px 0;
+    }
+
+    .feature-card {
+      background: white;
+      border-radius: 28px;
+      padding: 32px 24px;
+      transition: all 0.3s ease;
+      text-align: center;
+      border: 1px solid #E9E9EF;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-6px);
+      border-color: #C8E6D9;
+    }
+
+    .feature-icon {
+      font-size: 2.6rem;
+      color: #2D6A4F;
+      margin-bottom: 20px;
+    }
+
+    .feature-card h3 {
+      font-size: 1.4rem;
+      margin-bottom: 12px;
+    }
+
+    .feature-card p {
+      color: #5B6B8C;
+    }
+
+    .testimonials {
+      background: #F5F9F6;
+      border-radius: 48px;
+      padding: 60px 0;
+      margin: 60px 0;
+    }
+
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 32px;
+    }
+
+    .testimonial {
+      background: white;
+      padding: 28px;
+      border-radius: 28px;
+    }
+
+    .stars i {
+      color: #F4B942;
+      margin-right: 2px;
+    }
+
+    .testimonial p {
+      margin: 16px 0;
+      font-style: italic;
+      color: #334155;
+    }
+
+    .testimonial h4 {
+      color: #2D6A4F;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 32px;
+      margin: 50px 0;
+    }
+
+    .price-card {
+      background: white;
+      border-radius: 32px;
+      padding: 32px;
+      border: 1px solid #E2E8F0;
+      text-align: center;
+      transition: all 0.25s ease;
+      position: relative;
+    }
+
+    .price-card:hover {
+      border-color: #2D6A4F;
+      transform: translateY(-4px);
+    }
+
+    .price-card.popular {
+      border: 2px solid #2D6A4F;
+    }
+
+    .popular-badge {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #2D6A4F;
+      color: white;
+      padding: 4px 16px;
+      border-radius: 40px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .price {
+      font-size: 2.2rem;
+      font-weight: 800;
+      margin: 16px 0;
+      color: #2D6A4F;
+    }
+
+    .price span {
+      font-size: 1rem;
+      font-weight: 400;
+      color: #6B7280;
+    }
+
+    footer {
+      background: #0F2B24;
+      color: #CFDFD9;
+      padding: 56px 0 32px;
+      margin-top: 80px;
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 32px;
+    }
+
+    .social-icons i {
+      margin-left: 20px;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    .social-icons i:hover {
+      color: #74C69D;
+    }
+
+    @media (max-width: 768px) {
+      .container { padding: 0 24px; }
+      .hero { grid-template-columns: 1fr; text-align: center; }
+      .hero h1 { font-size: 2.4rem; }
+      .hero-buttons { justify-content: center; }
+      .nav-links { gap: 18px; justify-content: center; }
+      .section-title { font-size: 1.8rem; }
+      .footer-content { flex-direction: column; text-align: center; }
+      .social-icons i { margin: 0 10px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="navbar">
+      <div class="logo"><i class="fas fa-graduation-cap"></i> ASAF</div>
+      <div class="nav-links">
+        <a href="index.html" class="active">Home</a>
+        <a href="courses.html">Courses</a>
+        <a href="schools.html">For Schools</a>
+        <a href="login.html" class="btn-outline btn-small">Login</a>
+      </div>
+    </nav>
+
+    <div class="hero">
+      <div class="hero-content">
+        <h1>Shape tomorrow's leaders with <span>modern education</span></h1>
+        <p>Interactive learning, AI tutors, and project-based curriculum for K-12 and beyond.</p>
+        <div class="hero-buttons">
+          <a href="signup.html" class="btn-primary">Start free trial <i class="fas fa-arrow-right"></i></a>
+          <a href="courses.html" class="btn-outline">View programs</a>
+        </div>
+      </div>
+      <div class="hero-image">
+        <i class="fas fa-chalkboard"></i>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <h2 class="section-title">Why ASAF works</h2>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-microchip"></i></div>
+        <h3>AI-Powered Learning</h3>
+        <p>Personalized paths for each student based on performance.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-globe"></i></div>
+        <h3>Global Classrooms</h3>
+        <p>Connect with peers worldwide & collaborative projects.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-chart-line"></i></div>
+        <h3>Real-time Insights</h3>
+        <p>Dashboards for parents and teachers to track growth.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="testimonials">
+    <div class="container">
+      <h2 class="section-title">Loved by educators & families</h2>
+      <div class="testimonial-grid">
+        <div class="testimonial">
+          <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+          <p>"My students engagement doubled since using ASAF's interactive modules."</p>
+          <h4>— Mr. Ibrahim Musa, Teacher</h4>
+        </div>
+        <div class="testimonial">
+          <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+          <p>"As a parent, I love seeing real-time progress reports and grade predictions."</p>
+          <h4>— Aisha Suleiman, Parent</h4>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <h2 class="section-title">Flexible plans for schools</h2>
+    <div class="pricing-grid">
+      <div class="price-card">
+        <h3>Starter</h3>
+        <div class="price">$20<span>/class</span></div>
+        <p>Up to 100 students, core subjects</p>
+        <a href="contact.html" class="btn-outline">Get quote</a>
+      </div>
+      <div class="price-card popular">
+        <div class="popular-badge">Recommended</div>
+        <h3>Pro School</h3>
+        <div class="price">$199<span>/mo</span></div>
+        <p>Unlimited classes + analytics</p>
+        <a href="contact.html" class="btn-primary">Contact sales</a>
+      </div>
+      <div class="price-card">
+        <h3>District</h3>
+        <div class="price">Custom</div>
+        <p>Full LMS + PD training</p>
+        <a href="demo.html" class="btn-outline">Request demo</a>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div>© 2025 ASAF. Future of learning.</div>
+        <div class="social-icons">
+          <i class="fab fa-facebook"></i>
+          <i class="fab fa-linkedin"></i>
+          <i class="fab fa-x-twitter"></i>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <div style="text-align: center; margin-top: 24px;">
+  <a href="admin-login.html" style="color: #2D6A4F; text-decoration: none; font-size: 0.8rem;">
+    <i class="fas fa-shield-alt"></i> Admin Login
+  </a>
+</div>
+</body>
+</html>

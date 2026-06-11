@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ASAF | Create Account</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: #FEFBF6;
+      color: #1E2A3E;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: #2D6A4F;
+      color: white;
+      font-weight: 700;
+      padding: 14px 32px;
+      border-radius: 60px;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background: #1B4D3E;
+    }
+
+    .btn-outline {
+      display: inline-block;
+      background: transparent;
+      border: 2px solid #2D6A4F;
+      color: #2D6A4F;
+      font-weight: 600;
+      padding: 12px 28px;
+      border-radius: 60px;
+      text-decoration: none;
+    }
+
+    .btn-small {
+      padding: 8px 24px;
+      font-size: 0.9rem;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px 0;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #2D6A4F;
+    }
+
+    .logo i {
+      margin-right: 8px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #334155;
+      font-weight: 600;
+    }
+
+    .nav-links a:hover {
+      color: #2D6A4F;
+    }
+
+    .signup-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 70vh;
+      margin: 40px 0 80px;
+    }
+
+    .signup-card {
+      background: white;
+      max-width: 520px;
+      width: 100%;
+      padding: 48px 40px;
+      border-radius: 48px;
+      box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.08);
+      border: 1px solid #E9EEF2;
+    }
+
+    .signup-card h2 {
+      font-size: 2rem;
+      margin-bottom: 12px;
+      text-align: center;
+      color: #0F2B24;
+    }
+
+    .signup-card > p {
+      text-align: center;
+      color: #5B6B8C;
+      margin-bottom: 32px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .input-group {
+      margin-bottom: 20px;
+    }
+
+    .input-group label {
+      font-weight: 600;
+      display: block;
+      margin-bottom: 8px;
+      color: #1E2A3E;
+    }
+
+    .input-group input,
+    .input-group select {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 60px;
+      border: 1px solid #CFDFD9;
+      font-family: inherit;
+      font-size: 1rem;
+    }
+
+    .input-group input:focus,
+    .input-group select:focus {
+      outline: none;
+      border-color: #2D6A4F;
+    }
+
+    .checkbox-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 20px 0;
+    }
+
+    .checkbox-group input {
+      width: 18px;
+      height: 18px;
+    }
+
+    .signup-btn {
+      width: 100%;
+      margin-top: 8px;
+    }
+
+    .login-link {
+      text-align: center;
+      margin-top: 24px;
+      color: #5B6B8C;
+    }
+
+    .login-link a {
+      color: #2D6A4F;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .error-message {
+      background: #FEE2E2;
+      color: #DC2626;
+      padding: 12px;
+      border-radius: 16px;
+      margin-bottom: 20px;
+      display: none;
+      text-align: center;
+    }
+
+    footer {
+      background: #0F2B24;
+      color: #CFDFD9;
+      padding: 56px 0 32px;
+      margin-top: 80px;
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 32px;
+    }
+
+    .social-icons i {
+      margin-left: 20px;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    .social-icons i:hover {
+      color: #74C69D;
+    }
+
+    @media (max-width: 640px) {
+      .signup-card { padding: 32px 24px; margin: 0 16px; }
+      .form-row { grid-template-columns: 1fr; gap: 0; }
+      .nav-links { gap: 18px; justify-content: center; }
+      .footer-content { flex-direction: column; text-align: center; }
+      .social-icons i { margin: 0 10px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <nav class="navbar">
+    <div class="logo"><i class="fas fa-graduation-cap"></i> ASAF</div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="courses.html">Courses</a>
+      <a href="schools.html">For Schools</a>
+      <a href="login.html" class="btn-outline btn-small">Login</a>
+    </div>
+  </nav>
+</div>
+
+<div class="container">
+  <div class="signup-wrapper">
+    <div class="signup-card">
+      <h2>Create an account</h2>
+      <p>Start your learning journey with ASAF</p>
+      
+      <div id="errorMessage" class="error-message"></div>
+      
+      <form id="signupForm">
+        <div class="form-row">
+          <div class="input-group">
+            <label>First name *</label>
+            <input type="text" id="firstName" required placeholder="Abdulsamad">
+          </div>
+          <div class="input-group">
+            <label>Last name *</label>
+            <input type="text" id="lastName" required placeholder="Suleiman">
+          </div>
+        </div>
+        
+        <div class="input-group">
+          <label>Email address *</label>
+          <input type="email" id="email" required placeholder="name@school.edu">
+        </div>
+        
+        <div class="input-group">
+          <label>Phone number</label>
+          <input type="tel" id="phone" placeholder="+234 814 879 7462">
+        </div>
+        
+        <div class="input-group">
+          <label>Password *</label>
+          <input type="password" id="password" required placeholder="Create a strong password">
+        </div>
+        
+        <div class="input-group">
+          <label>Confirm password *</label>
+          <input type="password" id="confirmPassword" required placeholder="Confirm your password">
+        </div>
+        
+        <div class="input-group">
+          <label>I am a *</label>
+          <select id="role" required>
+            <option value="">Select role</option>
+            <option>Student</option>
+            <option>Teacher</option>
+            <option>Parent</option>
+            <option>School Administrator</option>
+          </select>
+        </div>
+        
+        <div class="checkbox-group">
+          <input type="checkbox" id="terms" required>
+          <label for="terms">I agree to the <a href="terms.html" style="color:#2D6A4F;">Terms of Service</a> and <a href="privacy.html" style="color:#2D6A4F;">Privacy Policy</a></label>
+        </div>
+        
+        <button type="submit" class="btn-primary signup-btn">Create account <i class="fas fa-arrow-right"></i></button>
+        
+        <div class="login-link">
+          Already have an account? <a href="login.html">Sign in</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="container">
+    <div class="footer-content">
+      <div>© 2025 ASAF. Future of learning.</div>
+      <div class="social-icons">
+        <i class="fab fa-facebook"></i>
+        <i class="fab fa-linkedin"></i>
+        <i class="fab fa-x-twitter"></i>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('signupForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const firstName = document.getElementById('firstName').value;
+    const lastName = document.getElementById('lastName').value;
+    const email = document.getElementById('email').value;
+    const phone = document.getElementById('phone').value;
+    const password = document.getElementById('password').value;
+    const confirmPassword = document.getElementById('confirmPassword').value;
+    const role = document.getElementById('role').value;
+    const terms = document.getElementById('terms').checked;
+    const errorDiv = document.getElementById('errorMessage');
+    
+    if (password !== confirmPassword) {
+      errorDiv.textContent = '❌ Passwords do not match!';
+      errorDiv.style.display = 'block';
+      setTimeout(() => { errorDiv.style.display = 'none'; }, 3000);
+      return;
+    }
+    
+    if (password.length < 6) {
+      errorDiv.textContent = '❌ Password must be at least 6 characters!';
+      errorDiv.style.display = 'block';
+      setTimeout(() => { errorDiv.style.display = 'none'; }, 3000);
+      return;
+    }
+    
+    if (!terms) {
+      errorDiv.textContent = '❌ You must agree to the Terms of Service!';
+      errorDiv.style.display = 'block';
+      setTimeout(() => { errorDiv.style.display = 'none'; }, 3000);
+      return;
+    }
+    
+    // Check if user already exists
+    const users = JSON.parse(localStorage.getItem('asaf_users') || '[]');
+    if (users.some(u => u.email === email)) {
+      errorDiv.textContent = '❌ An account with this email already exists!';
+      errorDiv.style.display = 'block';
+      setTimeout(() => { errorDiv.style.display = 'none'; }, 3000);
+      return;
+    }
+    
+    // Create new user
+    const newUser = {
+      id: Date.now(),
+      firstName,
+      lastName,
+      email,
+      phone,
+      password,
+      role,
+      enrolledCourses: [],
+      progress: {},
+      joinDate: new Date().toISOString()
+    };
+    
+    users.push(newUser);
+    localStorage.setItem('asaf_users', JSON.stringify(users));
+    localStorage.setItem('asaf_current_user', JSON.stringify(newUser));
+    
+    alert(`🎉 Welcome to ASAF, ${firstName}! Your account has been created successfully.`);
+    window.location.href = "dashboard.html";
+  });
+</script>
+</body>
+</html>

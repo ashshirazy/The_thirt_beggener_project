@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ASAF | Login</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: #FEFBF6;
+      color: #1E2A3E;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: #2D6A4F;
+      color: white;
+      font-weight: 700;
+      padding: 14px 32px;
+      border-radius: 60px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background: #1B4D3E;
+    }
+
+    .btn-outline {
+      display: inline-block;
+      background: transparent;
+      border: 2px solid #2D6A4F;
+      color: #2D6A4F;
+      font-weight: 600;
+      padding: 12px 28px;
+      border-radius: 60px;
+      text-decoration: none;
+    }
+
+    .btn-small {
+      padding: 8px 24px;
+      font-size: 0.9rem;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px 0;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #2D6A4F;
+    }
+
+    .logo i {
+      margin-right: 8px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #334155;
+      font-weight: 600;
+    }
+
+    .nav-links a:hover {
+      color: #2D6A4F;
+    }
+
+    .login-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 70vh;
+      margin: 40px 0 80px;
+    }
+
+    .login-card {
+      background: white;
+      max-width: 480px;
+      width: 100%;
+      padding: 48px 40px;
+      border-radius: 48px;
+      box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.08);
+      border: 1px solid #E9EEF2;
+      text-align: center;
+    }
+
+    .login-card h2 {
+      font-size: 2rem;
+      margin-bottom: 12px;
+      color: #0F2B24;
+    }
+
+    .input-group {
+      margin: 24px 0;
+      text-align: left;
+    }
+
+    .input-group label {
+      font-weight: 600;
+      display: block;
+      margin-bottom: 8px;
+      color: #1E2A3E;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 60px;
+      border: 1px solid #CFDFD9;
+      font-family: inherit;
+      font-size: 1rem;
+    }
+
+    .input-group input:focus {
+      outline: none;
+      border-color: #2D6A4F;
+    }
+
+    .login-btn {
+      width: 100%;
+      margin: 8px 0 20px;
+    }
+
+    .alt-options {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      margin: 16px 0;
+    }
+
+    .alt-options a {
+      color: #2D6A4F;
+      text-decoration: none;
+    }
+
+    .demo-note {
+      margin-top: 32px;
+      background: #F5F9F6;
+      border-radius: 28px;
+      padding: 16px;
+      font-size: 0.85rem;
+    }
+
+    .error-message {
+      background: #FEE2E2;
+      color: #DC2626;
+      padding: 12px;
+      border-radius: 16px;
+      margin-bottom: 20px;
+      display: none;
+    }
+
+    footer {
+      background: #0F2B24;
+      color: #CFDFD9;
+      padding: 56px 0 32px;
+      margin-top: 80px;
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 32px;
+    }
+
+    .social-icons i {
+      margin-left: 20px;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    .social-icons i:hover {
+      color: #74C69D;
+    }
+
+    @media (max-width: 640px) {
+      .login-card { padding: 32px 24px; margin: 0 16px; }
+      .nav-links { gap: 18px; justify-content: center; }
+      .footer-content { flex-direction: column; text-align: center; }
+      .social-icons i { margin: 0 10px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <nav class="navbar">
+    <div class="logo"><i class="fas fa-graduation-cap"></i> ASAF</div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="courses.html">Courses</a>
+      <a href="schools.html">For Schools</a>
+      <a href="login.html" class="btn-outline btn-small">Login</a>
+    </div>
+  </nav>
+</div>
+
+<div class="container">
+  <div class="login-wrapper">
+    <div class="login-card">
+      <i class="fas fa-graduation-cap" style="font-size: 2.5rem; color: #2D6A4F;"></i>
+      <h2>Welcome back</h2>
+      <p style="color: #5B6B8C;">Sign in to access your courses & dashboard.</p>
+      
+      <div id="errorMessage" class="error-message">
+        <i class="fas fa-exclamation-circle"></i> Invalid email or password
+      </div>
+      
+      <form id="loginForm">
+        <div class="input-group">
+          <label>Email</label>
+          <input type="email" id="loginEmail" placeholder="teacher@school.edu" required>
+        </div>
+        <div class="input-group">
+          <label>Password</label>
+          <input type="password" id="loginPassword" placeholder="••••••" required>
+        </div>
+        <button type="submit" class="btn-primary login-btn">Sign in <i class="fas fa-arrow-right"></i></button>
+        <div class="alt-options">
+          <a href="forgot-password.html">Forgot password?</a>
+          <a href="signup.html">Create account</a>
+        </div>
+      </form>
+      
+      <div class="demo-note">
+        <i class="fas fa-flask"></i> Demo: Use the email you signed up with, or create a new account
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="container">
+    <div class="footer-content">
+      <div>© 2025 ASAF. Future of learning.</div>
+      <div class="social-icons"><i class="fab fa-facebook"></i><i class="fab fa-linkedin"></i><i class="fab fa-x-twitter"></i></div>
+    </div>
+  </div>
+
+  <div style="text-align: center; margin-top: 24px;">
+  <a href="admin-login.html" style="color: #2D6A4F; text-decoration: none; font-size: 0.8rem;">
+    <i class="fas fa-shield-alt"></i> Admin Login
+  </a>
+</div>
+</footer>
+
+<script>
+  document.getElementById('loginForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const email = document.getElementById('loginEmail').value;
+    const password = document.getElementById('loginPassword').value;
+    const errorDiv = document.getElementById('errorMessage');
+    
+    // Get users from localStorage
+    const users = JSON.parse(localStorage.getItem('asaf_users') || '[]');
+    const user = users.find(u => u.email === email && u.password === password);
+    
+    if (user) {
+      localStorage.setItem('asaf_current_user', JSON.stringify(user));
+      alert(`Welcome back, ${user.firstName} ${user.lastName}!`);
+      window.location.href = "dashboard.html";
+    } else {
+      errorDiv.style.display = 'block';
+      setTimeout(() => { errorDiv.style.display = 'none'; }, 3000);
+    }
+  });
+</script>
+</body>
+</html>
